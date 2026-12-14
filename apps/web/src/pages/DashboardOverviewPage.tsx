@@ -1,4 +1,4 @@
-import React, { useEffect, useState } from 'react';
+import React, { Suspense, lazy, useEffect, useState } from 'react';
 import { Link } from 'react-router-dom';
 import { Area, AreaChart, CartesianGrid, ResponsiveContainer, Tooltip, XAxis, YAxis } from 'recharts';
 import { DashboardShell } from '@/components/DashboardShell';
@@ -6,6 +6,10 @@ import { EcgCanvasChart } from '@/components/EcgCanvasChart';
 import { useCardio } from '@/context/CardioContext';
 import { apiFetch, isApiConfigured } from '@/lib/api';
 import type { AlertItem, CaretakerItem, RecordingSummary } from '@/lib/types';
+
+const DashboardHeart3D = lazy(() =>
+  import('@/components/three/DashboardHeart3D').then((m) => ({ default: m.DashboardHeart3D }))
+);
 
 export function DashboardOverviewPage() {
   const { telemetry, ecgBufferRef, idToken } = useCardio();
@@ -75,38 +79,52 @@ export function DashboardOverviewPage() {
         ))}
       </div>
 
-      <div className="rounded-2xl border border-cs-border bg-cs-surface p-4 sm:p-5 space-y-4">
-        <div className="flex flex-wrap items-center justify-between gap-3">
-          <div>
-            <h2 className="font-display text-lg font-bold">Single-Lead Chest ECG</h2>
-            <p className="text-xs text-cs-muted">
-              Device: {telemetry.deviceId || 'None'} · Last packet:{' '}
-              {telemetry.lastReceivedUtc ? new Date(telemetry.lastReceivedUtc).toLocaleTimeString() : 'Never'} ·
-              Duration: {telemetry.recordingDurationSec}s
-            </p>
+      <div className="grid gap-4 lg:grid-cols-12">
+        <div className="lg:col-span-8 rounded-2xl border border-cs-border bg-cs-surface p-4 sm:p-5 space-y-4">
+          <div className="flex flex-wrap items-center justify-between gap-3">
+            <div>
+              <h2 className="font-display text-lg font-bold">Single-Lead Chest ECG</h2>
+              <p className="text-xs text-cs-muted">
+                Device: {telemetry.deviceId || 'None'} · Last packet:{' '}
+                {telemetry.lastReceivedUtc ? new Date(telemetry.lastReceivedUtc).toLocaleTimeString() : 'Never'} ·
+                Duration: {telemetry.recordingDurationSec}s
+              </p>
+            </div>
+            <div className="flex gap-2">
+              <Link
+                to="/dashboard/device"
+                className="inline-flex min-h-[44px] items-center rounded-xl border border-cs-border px-4 text-xs font-semibold hover:bg-cs-bg"
+              >
+                Device Setup
+              </Link>
+              <Link
+                to="/dashboard/live-ecg"
+                className="inline-flex min-h-[44px] items-center rounded-xl bg-cs-ink px-4 text-xs font-semibold text-white hover:opacity-90"
+              >
+                Full Live View
+              </Link>
+            </div>
           </div>
-          <div className="flex gap-2">
-            <Link
-              to="/dashboard/device"
-              className="inline-flex min-h-[44px] items-center rounded-xl border border-cs-border px-4 text-xs font-semibold hover:bg-cs-bg"
-            >
-              Device Setup
-            </Link>
-            <Link
-              to="/dashboard/live-ecg"
-              className="inline-flex min-h-[44px] items-center rounded-xl bg-cs-ink px-4 text-xs font-semibold text-white hover:opacity-90"
-            >
-              Full Live View
-            </Link>
-          </div>
+
+          <EcgCanvasChart
+            bufferRef={ecgBufferRef}
+            leadOffActive={telemetry.leadOffActive}
+            source={telemetry.source}
+            height={240}
+          />
         </div>
 
-        <EcgCanvasChart
-          bufferRef={ecgBufferRef}
-          leadOffActive={telemetry.leadOffActive}
-          source={telemetry.source}
-          height={240}
-        />
+        <div className="lg:col-span-4">
+          <Suspense
+            fallback={
+              <div className="rounded-2xl border border-cs-border bg-cs-surface p-5 h-full flex items-center justify-center text-xs text-cs-muted">
+                Loading 3D heart illustration...
+              </div>
+            }
+          >
+            <DashboardHeart3D bpm={telemetry.bpm} source={telemetry.source} connected={telemetry.connected} />
+          </Suspense>
+        </div>
       </div>
 
       <div className="grid gap-4 lg:grid-cols-3">
