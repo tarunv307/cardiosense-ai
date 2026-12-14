@@ -8,7 +8,9 @@ export default ({ config }: ConfigContext): ExpoConfig => ({
   orientation: 'portrait',
   scheme: 'cardiosense',
   userInterfaceStyle: 'automatic',
+  icon: './assets/icon.png',
   splash: {
+    image: './assets/splash.png',
     backgroundColor: '#FBF7F4',
     resizeMode: 'contain',
   },
@@ -16,7 +18,8 @@ export default ({ config }: ConfigContext): ExpoConfig => ({
     package: process.env.ANDROID_PACKAGE_ID || 'com.cardiosense.ai',
     versionCode: 1,
     adaptiveIcon: {
-      backgroundColor: '#FBF7F4',
+      foregroundImage: './assets/adaptive-icon.png',
+      backgroundColor: '#0E1A2B',
     },
     permissions: [
       'android.permission.BLUETOOTH',

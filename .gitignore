@@ -7,7 +7,12 @@ build/
 .expo/
 .expo-shared/
 android/app/build/
+android/build/
 android/.gradle/
+apps/mobile/android/app/build/
+apps/mobile/android/build/
+apps/mobile/android/.gradle/
+apps/mobile/android/.cxx/
 ios/
 
 # Python
