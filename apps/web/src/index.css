@@ -1,0 +1,37 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+:root {
+  --cs-bg: #FBF7F4;
+  --cs-surface: #FFFFFF;
+  --cs-ink: #0E1A2B;
+  --cs-muted: #4A5568;
+  --cs-grid: #F6D5D5;
+  --cs-warn: #FDF0DC;
+  --cs-border: #E6DED8;
+  --font-inter: 'Inter', system-ui, sans-serif;
+  --font-space-grotesk: 'Space Grotesk', system-ui, sans-serif;
+}
+
+.dark {
+  --cs-bg: #0A111C;
+  --cs-surface: #111C2D;
+  --cs-ink: #F4F6FA;
+  --cs-muted: #A0AEC0;
+  --cs-grid: #3A1D26;
+  --cs-warn: #2C2214;
+  --cs-border: #223047;
+}
+
+html,
+body {
+  background-color: var(--cs-bg);
+  color: var(--cs-ink);
+  font-family: var(--font-inter);
+  -webkit-font-smoothing: antialiased;
+}
+
+h1, h2, h3, h4, .font-numeric {
+  font-family: var(--font-space-grotesk);
+}

@@ -1,0 +1,60 @@
+{
+  "serviceName": "CardioSense Telemetry Service",
+  "deviceNamePrefix": "CardioSense-",
+  "hardware": "ESP32-C3 + AD8232 + MPU6050",
+  "serviceUuid": "6e400001-b5a3-f393-e0a9-e50e24dcca9e",
+  "recommendedMtu": 247,
+  "ecgSampleRateHz": 250,
+  "ecgSamplesPerPacket": 25,
+  "motionSampleRateHz": 50,
+  "adcReferenceMv": 3300,
+  "adcResolutionBits": 12,
+  "batteryUnavailableValue": 255,
+  "characteristics": {
+    "ecgBatch": {
+      "uuid": "6e400002-b5a3-f393-e0a9-e50e24dcca9e",
+      "properties": ["NOTIFY"],
+      "packetBytes": 68,
+      "endianness": "little",
+      "fields": [
+        { "name": "version", "type": "uint8", "offset": 0, "size": 1 },
+        { "name": "flags", "type": "uint8", "offset": 1, "size": 1, "bits": { "0": "leadOffPlus", "1": "leadOffMinus", "2": "motionArtifact", "3": "fallSuspected", "4": "wifiFallbackActive" } },
+        { "name": "sampleRateHz", "type": "uint16", "offset": 2, "size": 2 },
+        { "name": "sequenceNumber", "type": "uint32", "offset": 4, "size": 4 },
+        { "name": "timestampMs", "type": "uint64", "offset": 8, "size": 8 },
+        { "name": "sampleCount", "type": "uint8", "offset": 16, "size": 1 },
+        { "name": "batteryPct", "type": "uint8", "offset": 17, "size": 1 },
+        { "name": "samplesRawAdc", "type": "int16[25]", "offset": 18, "size": 50 }
+      ]
+    },
+    "motionTelemetry": {
+      "uuid": "6e400003-b5a3-f393-e0a9-e50e24dcca9e",
+      "properties": ["NOTIFY"],
+      "packetBytes": 28,
+      "endianness": "little",
+      "fields": [
+        { "name": "version", "type": "uint8", "offset": 0, "size": 1 },
+        { "name": "motionState", "type": "uint8", "offset": 1, "size": 1 },
+        { "name": "sequenceNumber", "type": "uint16", "offset": 2, "size": 2 },
+        { "name": "timestampMs", "type": "uint64", "offset": 4, "size": 8 },
+        { "name": "axMg", "type": "int16", "offset": 12, "size": 2 },
+        { "name": "ayMg", "type": "int16", "offset": 14, "size": 2 },
+        { "name": "azMg", "type": "int16", "offset": 16, "size": 2 },
+        { "name": "gxDps10", "type": "int16", "offset": 18, "size": 2 },
+        { "name": "gyDps10", "type": "int16", "offset": 20, "size": 2 },
+        { "name": "gzDps10", "type": "int16", "offset": 22, "size": 2 },
+        { "name": "svmMg", "type": "uint16", "offset": 24, "size": 2 },
+        { "name": "fallConfidencePct", "type": "uint8", "offset": 26, "size": 1 },
+        { "name": "reserved", "type": "uint8", "offset": 27, "size": 1 }
+      ]
+    },
+    "control": {
+      "uuid": "6e400004-b5a3-f393-e0a9-e50e24dcca9e",
+      "properties": ["WRITE", "READ"]
+    },
+    "deviceStatus": {
+      "uuid": "6e400005-b5a3-f393-e0a9-e50e24dcca9e",
+      "properties": ["READ", "NOTIFY"]
+    }
+  }
+}

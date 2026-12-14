@@ -1,0 +1,48 @@
+# Dependencies & Build Outputs
+node_modules/
+.next/
+out/
+dist/
+build/
+.expo/
+.expo-shared/
+android/app/build/
+android/.gradle/
+ios/
+
+# Python
+__pycache__/
+*.py[cod]
+*.egg-info/
+.pytest_cache/
+.coverage
+htmlcov/
+.venv/
+venv/
+
+# Environment & Secrets
+.env
+.env.local
+.env.*.local
+*.jks
+*.keystore
+*.p8
+*.p12
+*.pem
+google-services.json
+GoogleService-Info.plist
+firebase-service-account.json
+*service-account*.json
+
+# Firmware build artifacts
+firmware/**/.pio/
+firmware/**/build/
+*.bin
+*.elf
+
+# IDE & OS
+.DS_Store
+.vscode/
+.idea/
+*.log
+*.tsbuildinfo
