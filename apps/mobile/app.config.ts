@@ -40,6 +40,14 @@ export default ({ config }: ConfigContext): ExpoConfig => ({
   plugins: [
     'expo-dev-client',
     [
+      'expo-build-properties',
+      {
+        android: {
+          kotlinVersion: '1.9.25',
+        },
+      },
+    ],
+    [
       'react-native-ble-plx',
       {
         isBackgroundEnabled: false,
