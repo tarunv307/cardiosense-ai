@@ -10,6 +10,18 @@ from app.models.schemas import AuthUserOut, AuthVerifyRequest, utc_now_iso
 router = APIRouter(tags=["auth"])
 
 
+@router.get("/")
+def root_info():
+    settings = get_settings()
+    return {
+        "service": settings.app_name,
+        "version": settings.app_version,
+        "status": "ok",
+        "health_endpoint": "/health",
+        "docs_endpoint": "/docs",
+    }
+
+
 @router.get("/health")
 def health_check():
     settings = get_settings()
