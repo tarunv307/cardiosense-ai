@@ -3,8 +3,8 @@ import type { ExpoConfig, ConfigContext } from 'expo/config';
 export default ({ config }: ConfigContext): ExpoConfig => ({
   ...config,
   name: 'CardioSense AI',
-  slug: 'cardiosense-ai',
-  owner: 'tarunsfxo',
+  slug: 'tarun',
+  owner: 'tarunsfxos-team',
   version: '1.0.0',
   orientation: 'portrait',
   scheme: 'cardiosense',
