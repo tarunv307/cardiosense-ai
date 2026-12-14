@@ -4,6 +4,7 @@ export default ({ config }: ConfigContext): ExpoConfig => ({
   ...config,
   name: 'CardioSense AI',
   slug: 'cardiosense-ai',
+  owner: 'tarunsfxo',
   version: '1.0.0',
   orientation: 'portrait',
   scheme: 'cardiosense',
@@ -13,6 +14,11 @@ export default ({ config }: ConfigContext): ExpoConfig => ({
     image: './assets/splash.png',
     backgroundColor: '#FBF7F4',
     resizeMode: 'contain',
+  },
+  extra: {
+    eas: {
+      projectId: 'bed24583-384f-4df2-b909-a4a58aec27ba',
+    },
   },
   android: {
     package: process.env.ANDROID_PACKAGE_ID || 'com.cardiosense.ai',
