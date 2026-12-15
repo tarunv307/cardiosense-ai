@@ -43,7 +43,7 @@ export default ({ config }: ConfigContext): ExpoConfig => ({
       'expo-build-properties',
       {
         android: {
-          kotlinVersion: '1.9.25',
+          kotlinVersion: '1.9.24',
         },
       },
     ],
